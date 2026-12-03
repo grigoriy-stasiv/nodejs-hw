@@ -24,7 +24,7 @@ router.post(
 );
 router.post('/auth/login', celebrate({ body: loginUserSchema }), loginUser);
 router.post('/auth/refresh', refreshUserSession);
-router.post('/logout', logoutUser);
+router.post('/auth/logout', logoutUser);
 router.post(
   '/auth/request-reset-email',
   celebrate({ body: requestResetEmailSchema }),
