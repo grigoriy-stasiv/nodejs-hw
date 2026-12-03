@@ -17,22 +17,21 @@ import {
 
 const router = Router();
 
-router.post('/register', celebrate({ body: registerUserSchema }), registerUser);
-
-router.post('/login', celebrate({ body: loginUserSchema }), loginUser);
-
-router.post('/refresh', refreshUserSession);
-
-router.post('/logout', logoutUser);
-
 router.post(
-  '/request-reset-email',
+  '/auth/register',
+  celebrate({ body: registerUserSchema }),
+  registerUser,
+);
+router.post('/auth/login', celebrate({ body: loginUserSchema }), loginUser);
+router.post('/auth/refresh', refreshUserSession);
+router.post('/logout', logoutUser);
+router.post(
+  '/auth/request-reset-email',
   celebrate({ body: requestResetEmailSchema }),
   requestResetEmail,
 );
-
 router.post(
-  '/reset-password',
+  '/auth/reset-password',
   celebrate({ body: resetPasswordSchema }),
   resetPassword,
 );
